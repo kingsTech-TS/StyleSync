@@ -237,6 +237,33 @@ body {
   }
 }
 
+/* ---------- auth showcase: garment tags ---------- */
+
+@keyframes tag-in {
+  /* the resting tilt comes from the element's own `rotate` utility */
+  from { opacity: 0; transform: translateY(28px) rotate(8deg) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes piece-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tag-in {
+  animation: tag-in 620ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+
+.piece-in {
+  animation: piece-in 380ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-in, .piece-in {
+    animation: none;
+  }
+}
+
 /* Edge adds its own password reveal button; we provide one in PasswordInput. */
 input::-ms-reveal,
 input::-ms-clear {
